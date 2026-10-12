@@ -14,7 +14,7 @@
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
 
-All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `PaypalSdk.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
+All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file — never to the page that carries them; the project file is `src/PaypalSdk/PaypalSdk.csproj`. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
 
 ---
 
@@ -42,9 +42,9 @@ services.AddPaypalSdkClient(options =>
 });
 ```
 
-Every API group is a property on the client (e.g. `client.Orders`). Source: `PaypalSdkClient.cs`. The only constructor is `PaypalSdkClient(HttpClient httpClient, PaypalSdkClientOptions options)`.
+Every API group is a property on the client (e.g. `client.Orders`). Source: `src/PaypalSdk/PaypalSdkClient.cs`. The only constructor is `PaypalSdkClient(HttpClient httpClient, PaypalSdkClientOptions options)`.
 
-All `PaypalSdkClientOptions` properties (source: `PaypalSdkClientOptions.cs`):
+All `PaypalSdkClientOptions` properties (source: `src/PaypalSdk/PaypalSdkClientOptions.cs`):
 
 | Property | Type |
 | --- | --- |
@@ -58,10 +58,10 @@ All `PaypalSdkClientOptions` properties (source: `PaypalSdkClientOptions.cs`):
 | `Oauth2` | `OAuth2ClientCredentials?` |
 | `Oauth2TokenStrategy` | `IOAuth2TokenStrategy<OAuth2ClientCredentials>?` |
 
-`ServerEnvironment` (source: `Servers/ServerEnvironment.cs`, namespace `PaypalSdk.Servers`)
-`OAuth2ClientCredentials` (source: `Core/Authentication/OAuth2/ClientCredentials/OAuth2ClientCredentials.cs`, namespace `PaypalSdk.Core.Authentication.OAuth2.ClientCredentials`)
+`ServerEnvironment` (source: `src/PaypalSdk/Servers/ServerEnvironment.cs`, namespace `PaypalSdk.Servers`)
+`OAuth2ClientCredentials` (source: `src/PaypalSdk/Core/Authentication/OAuth2/ClientCredentials/OAuth2ClientCredentials.cs`, namespace `PaypalSdk.Core.Authentication.OAuth2.ClientCredentials`)
 
-`RetryOptions` members (namespace `PaypalSdk.Core.Configuration` — add `using PaypalSdk.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `PaypalSdk.Core.Configuration` — add `using PaypalSdk.Core.Configuration;`; source: `src/PaypalSdk/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
 
 | Member | Type |
 | --- | --- |
@@ -79,21 +79,21 @@ All `PaypalSdkClientOptions` properties (source: `PaypalSdkClientOptions.cs`):
 
 ## Error-handling model (read once — applies to every operation)
 
-Operations are **throw-based**. On an error status the SDK throws `ApiException<TError>` (`Core/Exceptions/ApiException.cs`, namespace `PaypalSdk.Core.Exceptions`) exposing `.Error` of type `TError` beside the `StatusCode`, `Headers` and `ContentType` of the response. There are two cases:
+Operations are **throw-based**. On an error status the SDK throws `ApiException<TError>` (`src/PaypalSdk/Core/Exceptions/ApiException.cs`, namespace `PaypalSdk.Core.Exceptions`) exposing `.Error` of type `TError` beside the `StatusCode`, `Headers` and `ContentType` of the response. There are two cases:
 
 - **Case A — typed error.** `TError` is a generated `…Error : ApiError` class (namespace `PaypalSdk.Errors`) with status-specific `TryGet…(out …)` accessors (each returns `true` when that shape is present) plus the inherited `TryGetRawError(out RawError)` fallback. The operation blocks name the exact `TryGet…` methods and the HTTP status each maps to.
-- **Case B — raw error.** `TError` is `RawError` (`Core/ErrorResponse/RawError.cs`, namespace `PaypalSdk.Core.ErrorResponse`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
+- **Case B — raw error.** `TError` is `RawError` (`src/PaypalSdk/Core/ErrorResponse/RawError.cs`, namespace `PaypalSdk.Core.ErrorResponse`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
 
-⚠ Each of the three lives in its own namespace. `Core/` holds several namespaces, so a catch block naming `ApiException<T>`, a typed `{Operation}Error` and `RawError` together needs a `using` for each.
+⚠ Each of the three lives in its own namespace. `src/PaypalSdk/Core/` holds several namespaces, so a catch block naming `ApiException<T>`, a typed `{Operation}Error` and `RawError` together needs a `using` for each.
 
-`ApiException<TError>` is one leaf of the `SdkException` family (`Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a credential that could not be applied as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
+`ApiException<TError>` is one leaf of the `SdkException` family (`src/PaypalSdk/Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a credential that could not be applied as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
 
-Core error types (`Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
+Core error types (`src/PaypalSdk/Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 39 typed error classes in `Errors/` | `TryGetRawError(out RawError error): bool` | `Core/ErrorResponse/ApiError.cs` |
-| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `Core/ErrorResponse/RawError.cs` |
+| `ApiError` — abstract base of the 39 typed error classes in `src/PaypalSdk/Errors/` | `TryGetRawError(out RawError error): bool` | `src/PaypalSdk/Core/ErrorResponse/ApiError.cs` |
+| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/PaypalSdk/Core/ErrorResponse/RawError.cs` |
 
 Typed-error payload shapes (the `out` types in each operation page's error-accessor cells) are ordinary records/unions — no special handling. The operation's **Type sources** table gives the file that declares each one; read field names, declared types, and JSON wire names there, as for any other model.
 
@@ -155,14 +155,14 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 ## Models — where they live, how to build them
 
-**Shapes live only in the source.** Every file under `Models/`, `Errors/` and `Requests/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
+**Shapes live only in the source.** Every file under `src/PaypalSdk/Models/`, `src/PaypalSdk/Errors/` and `src/PaypalSdk/Requests/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 284 | `Models/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 87 | `Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 39 | `Errors/` |
-| Request records (one per operation that takes input; never serialized) | 40 | `Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Records (plain `record` data models) | 284 | `src/PaypalSdk/Models/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 87 | `src/PaypalSdk/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 39 | `src/PaypalSdk/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 40 | `src/PaypalSdk/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read via `TryGet…(out …)`; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -171,11 +171,11 @@ Namespaces by content type (add `using` accordingly):
 | Contents | Namespace |
 | --- | --- |
 | Client & options (root) | `PaypalSdk` |
-| Operation controllers (`Api/`) | `PaypalSdk.Api` |
-| Records (`Models/`) | `PaypalSdk.Models` |
-| Enums (`Models/Enums/`) | `PaypalSdk.Models.Enums` |
-| Error classes (`Errors/`) | `PaypalSdk.Errors` |
-| Request records (`Requests/`) | `PaypalSdk.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
+| Operation controllers (`src/PaypalSdk/Api/`) | `PaypalSdk.Api` |
+| Records (`src/PaypalSdk/Models/`) | `PaypalSdk.Models` |
+| Enums (`src/PaypalSdk/Models/Enums/`) | `PaypalSdk.Models.Enums` |
+| Error classes (`src/PaypalSdk/Errors/`) | `PaypalSdk.Errors` |
+| Request records (`src/PaypalSdk/Requests/`) | `PaypalSdk.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
 
 ---
 
@@ -190,7 +190,7 @@ Operation blocks name their credential in an **Auth** bullet; an operation whose
 
 A credential you never set is skipped rather than throwing, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one. Under `OR`, if every credential you did set fails to apply, `AuthSchemeException` is thrown.
 
-**Environments.** `options.Environment` selects the target environment (`Servers/ServerEnvironment.cs`):
+**Environments.** `options.Environment` selects the target environment (`src/PaypalSdk/Servers/ServerEnvironment.cs`):
 
 | Environment | Value | Hosting |
 | --- | --- | --- |

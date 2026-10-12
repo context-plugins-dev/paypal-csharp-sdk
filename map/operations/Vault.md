@@ -2,7 +2,7 @@
 
 # Vault — operations
 
-Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
+Accessor: `client.Vault` · Source: `src/PaypalSdk/Api/Vault.cs` · 6 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -17,11 +17,11 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `CreatePaymentTokenRequest` | `Requests/Vault/CreatePaymentTokenRequest.cs` |
-| `PaymentTokenRequest` | `Models/PaymentTokenRequest.cs` |
-| `PaymentTokenResponse` | `Models/PaymentTokenResponse.cs` |
-| `CreatePaymentTokenError` | `Errors/CreatePaymentTokenError.cs` |
-| `Error` | `Models/Error.cs` |
+| `CreatePaymentTokenRequest` | `src/PaypalSdk/Requests/Vault/CreatePaymentTokenRequest.cs` |
+| `PaymentTokenRequest` | `src/PaypalSdk/Models/PaymentTokenRequest.cs` |
+| `PaymentTokenResponse` | `src/PaypalSdk/Models/PaymentTokenResponse.cs` |
+| `CreatePaymentTokenError` | `src/PaypalSdk/Errors/CreatePaymentTokenError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### CreateSetupToken
 
@@ -34,11 +34,11 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `CreateSetupTokenRequest` | `Requests/Vault/CreateSetupTokenRequest.cs` |
-| `SetupTokenRequest` | `Models/SetupTokenRequest.cs` |
-| `SetupTokenResponse` | `Models/SetupTokenResponse.cs` |
-| `CreateSetupTokenError` | `Errors/CreateSetupTokenError.cs` |
-| `Error` | `Models/Error.cs` |
+| `CreateSetupTokenRequest` | `src/PaypalSdk/Requests/Vault/CreateSetupTokenRequest.cs` |
+| `SetupTokenRequest` | `src/PaypalSdk/Models/SetupTokenRequest.cs` |
+| `SetupTokenResponse` | `src/PaypalSdk/Models/SetupTokenResponse.cs` |
+| `CreateSetupTokenError` | `src/PaypalSdk/Errors/CreateSetupTokenError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### DeletePaymentToken
 
@@ -51,9 +51,9 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `DeletePaymentTokenRequest` | `Requests/Vault/DeletePaymentTokenRequest.cs` |
-| `DeletePaymentTokenError` | `Errors/DeletePaymentTokenError.cs` |
-| `Error` | `Models/Error.cs` |
+| `DeletePaymentTokenRequest` | `src/PaypalSdk/Requests/Vault/DeletePaymentTokenRequest.cs` |
+| `DeletePaymentTokenError` | `src/PaypalSdk/Errors/DeletePaymentTokenError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### GetPaymentToken
 
@@ -66,10 +66,10 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `GetPaymentTokenRequest` | `Requests/Vault/GetPaymentTokenRequest.cs` |
-| `PaymentTokenResponse` | `Models/PaymentTokenResponse.cs` |
-| `GetPaymentTokenError` | `Errors/GetPaymentTokenError.cs` |
-| `Error` | `Models/Error.cs` |
+| `GetPaymentTokenRequest` | `src/PaypalSdk/Requests/Vault/GetPaymentTokenRequest.cs` |
+| `PaymentTokenResponse` | `src/PaypalSdk/Models/PaymentTokenResponse.cs` |
+| `GetPaymentTokenError` | `src/PaypalSdk/Errors/GetPaymentTokenError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### GetSetupToken
 
@@ -82,10 +82,10 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `GetSetupTokenRequest` | `Requests/Vault/GetSetupTokenRequest.cs` |
-| `SetupTokenResponse` | `Models/SetupTokenResponse.cs` |
-| `GetSetupTokenError` | `Errors/GetSetupTokenError.cs` |
-| `Error` | `Models/Error.cs` |
+| `GetSetupTokenRequest` | `src/PaypalSdk/Requests/Vault/GetSetupTokenRequest.cs` |
+| `SetupTokenResponse` | `src/PaypalSdk/Models/SetupTokenResponse.cs` |
+| `GetSetupTokenError` | `src/PaypalSdk/Errors/GetSetupTokenError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### ListCustomerPaymentTokens
 
@@ -99,8 +99,8 @@ Accessor: `client.Vault` · Source: `Api/Vault.cs` · 6 operations
 
 | Type | Source |
 | --- | --- |
-| `ListCustomerPaymentTokensRequest` | `Requests/Vault/ListCustomerPaymentTokensRequest.cs` |
-| `CustomerVaultPaymentTokensResponse` | `Models/CustomerVaultPaymentTokensResponse.cs` |
-| `ListCustomerPaymentTokensError` | `Errors/ListCustomerPaymentTokensError.cs` |
-| `Error` | `Models/Error.cs` |
+| `ListCustomerPaymentTokensRequest` | `src/PaypalSdk/Requests/Vault/ListCustomerPaymentTokensRequest.cs` |
+| `CustomerVaultPaymentTokensResponse` | `src/PaypalSdk/Models/CustomerVaultPaymentTokensResponse.cs` |
+| `ListCustomerPaymentTokensError` | `src/PaypalSdk/Errors/ListCustomerPaymentTokensError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 

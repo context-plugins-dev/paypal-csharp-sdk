@@ -2,7 +2,7 @@
 
 # Orders — operations
 
-Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
+Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -17,11 +17,11 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `AuthorizeOrderRequest` | `Requests/Orders/AuthorizeOrderRequest.cs` |
-| `OrderAuthorizeRequest` | `Models/OrderAuthorizeRequest.cs` |
-| `OrderAuthorizeResponse` | `Models/OrderAuthorizeResponse.cs` |
-| `AuthorizeOrderError` | `Errors/AuthorizeOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `AuthorizeOrderRequest` | `src/PaypalSdk/Requests/Orders/AuthorizeOrderRequest.cs` |
+| `OrderAuthorizeRequest` | `src/PaypalSdk/Models/OrderAuthorizeRequest.cs` |
+| `OrderAuthorizeResponse` | `src/PaypalSdk/Models/OrderAuthorizeResponse.cs` |
+| `AuthorizeOrderError` | `src/PaypalSdk/Errors/AuthorizeOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### CaptureOrder
 
@@ -34,11 +34,11 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `CaptureOrderRequest` | `Requests/Orders/CaptureOrderRequest.cs` |
-| `OrderCaptureRequest` | `Models/OrderCaptureRequest.cs` |
-| `Order` | `Models/Order.cs` |
-| `CaptureOrderError` | `Errors/CaptureOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `CaptureOrderRequest` | `src/PaypalSdk/Requests/Orders/CaptureOrderRequest.cs` |
+| `OrderCaptureRequest` | `src/PaypalSdk/Models/OrderCaptureRequest.cs` |
+| `Order` | `src/PaypalSdk/Models/Order.cs` |
+| `CaptureOrderError` | `src/PaypalSdk/Errors/CaptureOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### ConfirmOrder
 
@@ -51,11 +51,11 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `ConfirmOrderOperationRequest` | `Requests/Orders/ConfirmOrderOperationRequest.cs` |
-| `ConfirmOrderRequest` | `Models/ConfirmOrderRequest.cs` |
-| `Order` | `Models/Order.cs` |
-| `ConfirmOrderError` | `Errors/ConfirmOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `ConfirmOrderOperationRequest` | `src/PaypalSdk/Requests/Orders/ConfirmOrderOperationRequest.cs` |
+| `ConfirmOrderRequest` | `src/PaypalSdk/Models/ConfirmOrderRequest.cs` |
+| `Order` | `src/PaypalSdk/Models/Order.cs` |
+| `ConfirmOrderError` | `src/PaypalSdk/Errors/ConfirmOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### CreateOrder
 
@@ -68,11 +68,11 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `CreateOrderRequest` | `Requests/Orders/CreateOrderRequest.cs` |
-| `OrderRequest` | `Models/OrderRequest.cs` |
-| `Order` | `Models/Order.cs` |
-| `CreateOrderError` | `Errors/CreateOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `CreateOrderRequest` | `src/PaypalSdk/Requests/Orders/CreateOrderRequest.cs` |
+| `OrderRequest` | `src/PaypalSdk/Models/OrderRequest.cs` |
+| `Order` | `src/PaypalSdk/Models/Order.cs` |
+| `CreateOrderError` | `src/PaypalSdk/Errors/CreateOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### CreateOrderTracking
 
@@ -85,11 +85,11 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `CreateOrderTrackingRequest` | `Requests/Orders/CreateOrderTrackingRequest.cs` |
-| `OrderTrackerRequest` | `Models/OrderTrackerRequest.cs` |
-| `Order` | `Models/Order.cs` |
-| `CreateOrderTrackingError` | `Errors/CreateOrderTrackingError.cs` |
-| `Error` | `Models/Error.cs` |
+| `CreateOrderTrackingRequest` | `src/PaypalSdk/Requests/Orders/CreateOrderTrackingRequest.cs` |
+| `OrderTrackerRequest` | `src/PaypalSdk/Models/OrderTrackerRequest.cs` |
+| `Order` | `src/PaypalSdk/Models/Order.cs` |
+| `CreateOrderTrackingError` | `src/PaypalSdk/Errors/CreateOrderTrackingError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### GetOrder
 
@@ -103,10 +103,10 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `GetOrderRequest` | `Requests/Orders/GetOrderRequest.cs` |
-| `Order` | `Models/Order.cs` |
-| `GetOrderError` | `Errors/GetOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `GetOrderRequest` | `src/PaypalSdk/Requests/Orders/GetOrderRequest.cs` |
+| `Order` | `src/PaypalSdk/Models/Order.cs` |
+| `GetOrderError` | `src/PaypalSdk/Errors/GetOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### PatchOrder
 
@@ -119,10 +119,10 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `PatchOrderRequest` | `Requests/Orders/PatchOrderRequest.cs` |
-| `Patch` | `Models/Patch.cs` |
-| `PatchOrderError` | `Errors/PatchOrderError.cs` |
-| `Error` | `Models/Error.cs` |
+| `PatchOrderRequest` | `src/PaypalSdk/Requests/Orders/PatchOrderRequest.cs` |
+| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
+| `PatchOrderError` | `src/PaypalSdk/Errors/PatchOrderError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 
 ### UpdateOrderTracking
 
@@ -135,8 +135,8 @@ Accessor: `client.Orders` · Source: `Api/Orders.cs` · 8 operations
 
 | Type | Source |
 | --- | --- |
-| `UpdateOrderTrackingRequest` | `Requests/Orders/UpdateOrderTrackingRequest.cs` |
-| `Patch` | `Models/Patch.cs` |
-| `UpdateOrderTrackingError` | `Errors/UpdateOrderTrackingError.cs` |
-| `Error` | `Models/Error.cs` |
+| `UpdateOrderTrackingRequest` | `src/PaypalSdk/Requests/Orders/UpdateOrderTrackingRequest.cs` |
+| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
+| `UpdateOrderTrackingError` | `src/PaypalSdk/Errors/UpdateOrderTrackingError.cs` |
+| `Error` | `src/PaypalSdk/Models/Error.cs` |
 

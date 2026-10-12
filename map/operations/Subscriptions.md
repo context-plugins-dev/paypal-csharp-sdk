@@ -2,7 +2,7 @@
 
 # Subscriptions — operations
 
-Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operations
+Accessor: `client.Subscriptions` · Source: `src/PaypalSdk/Api/Subscriptions.cs` · 17 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -17,9 +17,9 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ActivateBillingPlanRequest` | `Requests/Subscriptions/ActivateBillingPlanRequest.cs` |
-| `ActivateBillingPlanError` | `Errors/ActivateBillingPlanError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ActivateBillingPlanRequest` | `src/PaypalSdk/Requests/Subscriptions/ActivateBillingPlanRequest.cs` |
+| `ActivateBillingPlanError` | `src/PaypalSdk/Errors/ActivateBillingPlanError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### ActivateSubscription
 
@@ -32,10 +32,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ActivateSubscriptionOperationRequest` | `Requests/Subscriptions/ActivateSubscriptionOperationRequest.cs` |
-| `ActivateSubscriptionRequest` | `Models/ActivateSubscriptionRequest.cs` |
-| `ActivateSubscriptionError` | `Errors/ActivateSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ActivateSubscriptionOperationRequest` | `src/PaypalSdk/Requests/Subscriptions/ActivateSubscriptionOperationRequest.cs` |
+| `ActivateSubscriptionRequest` | `src/PaypalSdk/Models/ActivateSubscriptionRequest.cs` |
+| `ActivateSubscriptionError` | `src/PaypalSdk/Errors/ActivateSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### CancelSubscription
 
@@ -48,10 +48,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `CancelSubscriptionOperationRequest` | `Requests/Subscriptions/CancelSubscriptionOperationRequest.cs` |
-| `CancelSubscriptionRequest` | `Models/CancelSubscriptionRequest.cs` |
-| `CancelSubscriptionError` | `Errors/CancelSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `CancelSubscriptionOperationRequest` | `src/PaypalSdk/Requests/Subscriptions/CancelSubscriptionOperationRequest.cs` |
+| `CancelSubscriptionRequest` | `src/PaypalSdk/Models/CancelSubscriptionRequest.cs` |
+| `CancelSubscriptionError` | `src/PaypalSdk/Errors/CancelSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### CaptureSubscription
 
@@ -64,11 +64,11 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `CaptureSubscriptionOperationRequest` | `Requests/Subscriptions/CaptureSubscriptionOperationRequest.cs` |
-| `CaptureSubscriptionRequest` | `Models/CaptureSubscriptionRequest.cs` |
-| `SubscriptionTransactionDetails` | `Models/SubscriptionTransactionDetails.cs` |
-| `CaptureSubscriptionError` | `Errors/CaptureSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `CaptureSubscriptionOperationRequest` | `src/PaypalSdk/Requests/Subscriptions/CaptureSubscriptionOperationRequest.cs` |
+| `CaptureSubscriptionRequest` | `src/PaypalSdk/Models/CaptureSubscriptionRequest.cs` |
+| `SubscriptionTransactionDetails` | `src/PaypalSdk/Models/SubscriptionTransactionDetails.cs` |
+| `CaptureSubscriptionError` | `src/PaypalSdk/Errors/CaptureSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### CreateBillingPlan
 
@@ -80,11 +80,11 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `CreateBillingPlanRequest` | `Requests/Subscriptions/CreateBillingPlanRequest.cs` |
-| `PlanRequest` | `Models/PlanRequest.cs` |
-| `BillingPlan` | `Models/BillingPlan.cs` |
-| `CreateBillingPlanError` | `Errors/CreateBillingPlanError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `CreateBillingPlanRequest` | `src/PaypalSdk/Requests/Subscriptions/CreateBillingPlanRequest.cs` |
+| `PlanRequest` | `src/PaypalSdk/Models/PlanRequest.cs` |
+| `BillingPlan` | `src/PaypalSdk/Models/BillingPlan.cs` |
+| `CreateBillingPlanError` | `src/PaypalSdk/Errors/CreateBillingPlanError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### CreateSubscription
 
@@ -96,11 +96,11 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `CreateSubscriptionOperationRequest` | `Requests/Subscriptions/CreateSubscriptionOperationRequest.cs` |
-| `CreateSubscriptionRequest` | `Models/CreateSubscriptionRequest.cs` |
-| `Subscription` | `Models/Subscription.cs` |
-| `CreateSubscriptionError` | `Errors/CreateSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `CreateSubscriptionOperationRequest` | `src/PaypalSdk/Requests/Subscriptions/CreateSubscriptionOperationRequest.cs` |
+| `CreateSubscriptionRequest` | `src/PaypalSdk/Models/CreateSubscriptionRequest.cs` |
+| `Subscription` | `src/PaypalSdk/Models/Subscription.cs` |
+| `CreateSubscriptionError` | `src/PaypalSdk/Errors/CreateSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### DeactivateBillingPlan
 
@@ -113,9 +113,9 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `DeactivateBillingPlanRequest` | `Requests/Subscriptions/DeactivateBillingPlanRequest.cs` |
-| `DeactivateBillingPlanError` | `Errors/DeactivateBillingPlanError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `DeactivateBillingPlanRequest` | `src/PaypalSdk/Requests/Subscriptions/DeactivateBillingPlanRequest.cs` |
+| `DeactivateBillingPlanError` | `src/PaypalSdk/Errors/DeactivateBillingPlanError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### GetBillingPlan
 
@@ -128,10 +128,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `GetBillingPlanRequest` | `Requests/Subscriptions/GetBillingPlanRequest.cs` |
-| `BillingPlan` | `Models/BillingPlan.cs` |
-| `GetBillingPlanError` | `Errors/GetBillingPlanError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `GetBillingPlanRequest` | `src/PaypalSdk/Requests/Subscriptions/GetBillingPlanRequest.cs` |
+| `BillingPlan` | `src/PaypalSdk/Models/BillingPlan.cs` |
+| `GetBillingPlanError` | `src/PaypalSdk/Errors/GetBillingPlanError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### GetSubscription
 
@@ -145,10 +145,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `GetSubscriptionRequest` | `Requests/Subscriptions/GetSubscriptionRequest.cs` |
-| `Subscription` | `Models/Subscription.cs` |
-| `GetSubscriptionError` | `Errors/GetSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `GetSubscriptionRequest` | `src/PaypalSdk/Requests/Subscriptions/GetSubscriptionRequest.cs` |
+| `Subscription` | `src/PaypalSdk/Models/Subscription.cs` |
+| `GetSubscriptionError` | `src/PaypalSdk/Errors/GetSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### ListBillingPlans
 
@@ -161,10 +161,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ListBillingPlansRequest` | `Requests/Subscriptions/ListBillingPlansRequest.cs` |
-| `PlanCollection` | `Models/PlanCollection.cs` |
-| `ListBillingPlansError` | `Errors/ListBillingPlansError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ListBillingPlansRequest` | `src/PaypalSdk/Requests/Subscriptions/ListBillingPlansRequest.cs` |
+| `PlanCollection` | `src/PaypalSdk/Models/PlanCollection.cs` |
+| `ListBillingPlansError` | `src/PaypalSdk/Errors/ListBillingPlansError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### ListSubscriptionTransactions
 
@@ -178,10 +178,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ListSubscriptionTransactionsRequest` | `Requests/Subscriptions/ListSubscriptionTransactionsRequest.cs` |
-| `TransactionsList` | `Models/TransactionsList.cs` |
-| `ListSubscriptionTransactionsError` | `Errors/ListSubscriptionTransactionsError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ListSubscriptionTransactionsRequest` | `src/PaypalSdk/Requests/Subscriptions/ListSubscriptionTransactionsRequest.cs` |
+| `TransactionsList` | `src/PaypalSdk/Models/TransactionsList.cs` |
+| `ListSubscriptionTransactionsError` | `src/PaypalSdk/Errors/ListSubscriptionTransactionsError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### ListSubscriptions
 
@@ -194,10 +194,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ListSubscriptionsRequest` | `Requests/Subscriptions/ListSubscriptionsRequest.cs` |
-| `SubscriptionCollection` | `Models/SubscriptionCollection.cs` |
-| `ListSubscriptionsError` | `Errors/ListSubscriptionsError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ListSubscriptionsRequest` | `src/PaypalSdk/Requests/Subscriptions/ListSubscriptionsRequest.cs` |
+| `SubscriptionCollection` | `src/PaypalSdk/Models/SubscriptionCollection.cs` |
+| `ListSubscriptionsError` | `src/PaypalSdk/Errors/ListSubscriptionsError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### PatchBillingPlan
 
@@ -210,10 +210,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `PatchBillingPlanRequest` | `Requests/Subscriptions/PatchBillingPlanRequest.cs` |
-| `Patch` | `Models/Patch.cs` |
-| `PatchBillingPlanError` | `Errors/PatchBillingPlanError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `PatchBillingPlanRequest` | `src/PaypalSdk/Requests/Subscriptions/PatchBillingPlanRequest.cs` |
+| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
+| `PatchBillingPlanError` | `src/PaypalSdk/Errors/PatchBillingPlanError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### PatchSubscription
 
@@ -226,10 +226,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `PatchSubscriptionRequest` | `Requests/Subscriptions/PatchSubscriptionRequest.cs` |
-| `Patch` | `Models/Patch.cs` |
-| `PatchSubscriptionError` | `Errors/PatchSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `PatchSubscriptionRequest` | `src/PaypalSdk/Requests/Subscriptions/PatchSubscriptionRequest.cs` |
+| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
+| `PatchSubscriptionError` | `src/PaypalSdk/Errors/PatchSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### ReviseSubscription
 
@@ -242,11 +242,11 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `ReviseSubscriptionRequest` | `Requests/Subscriptions/ReviseSubscriptionRequest.cs` |
-| `ModifySubscriptionRequest` | `Models/ModifySubscriptionRequest.cs` |
-| `ModifySubscriptionResponse` | `Models/ModifySubscriptionResponse.cs` |
-| `ReviseSubscriptionError` | `Errors/ReviseSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `ReviseSubscriptionRequest` | `src/PaypalSdk/Requests/Subscriptions/ReviseSubscriptionRequest.cs` |
+| `ModifySubscriptionRequest` | `src/PaypalSdk/Models/ModifySubscriptionRequest.cs` |
+| `ModifySubscriptionResponse` | `src/PaypalSdk/Models/ModifySubscriptionResponse.cs` |
+| `ReviseSubscriptionError` | `src/PaypalSdk/Errors/ReviseSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### SuspendSubscription
 
@@ -259,10 +259,10 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `SuspendSubscriptionRequest` | `Requests/Subscriptions/SuspendSubscriptionRequest.cs` |
-| `SuspendSubscription` | `Models/SuspendSubscription.cs` |
-| `SuspendSubscriptionError` | `Errors/SuspendSubscriptionError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `SuspendSubscriptionRequest` | `src/PaypalSdk/Requests/Subscriptions/SuspendSubscriptionRequest.cs` |
+| `SuspendSubscription` | `src/PaypalSdk/Models/SuspendSubscription.cs` |
+| `SuspendSubscriptionError` | `src/PaypalSdk/Errors/SuspendSubscriptionError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
 ### UpdateBillingPlanPricingSchemes
 
@@ -275,8 +275,8 @@ Accessor: `client.Subscriptions` · Source: `Api/Subscriptions.cs` · 17 operati
 
 | Type | Source |
 | --- | --- |
-| `UpdateBillingPlanPricingSchemesRequest` | `Requests/Subscriptions/UpdateBillingPlanPricingSchemesRequest.cs` |
-| `UpdatePricingSchemesRequest` | `Models/UpdatePricingSchemesRequest.cs` |
-| `UpdateBillingPlanPricingSchemesError` | `Errors/UpdateBillingPlanPricingSchemesError.cs` |
-| `SubscriptionError` | `Models/SubscriptionError.cs` |
+| `UpdateBillingPlanPricingSchemesRequest` | `src/PaypalSdk/Requests/Subscriptions/UpdateBillingPlanPricingSchemesRequest.cs` |
+| `UpdatePricingSchemesRequest` | `src/PaypalSdk/Models/UpdatePricingSchemesRequest.cs` |
+| `UpdateBillingPlanPricingSchemesError` | `src/PaypalSdk/Errors/UpdateBillingPlanPricingSchemesError.cs` |
+| `SubscriptionError` | `src/PaypalSdk/Models/SubscriptionError.cs` |
 
