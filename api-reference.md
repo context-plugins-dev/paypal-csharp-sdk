@@ -1,12 +1,14 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
-> Source: [PaypalSdkClient](src/PaypalSdk/PaypalSdkClient.cs)
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
+> Source: [PayPalServerSdkClient](src/PayPalServerSdk/PayPalServerSdkClient.cs)
 
 ## Orders
 
-> Source: [Orders](src/PaypalSdk/Api/Orders.cs)
+> Source: [Orders](src/PayPalServerSdk/Api/Orders.cs)
 
 <details>
 <summary><code>Task&lt;OrderAuthorizeResponse&gt; AuthorizeOrder(AuthorizeOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -47,12 +49,36 @@ catch (ApiException<AuthorizeOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.AuthorizeOrderAsResult(new AuthorizeOrderRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OrderAuthorizeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[AuthorizeOrderRequest](src/PaypalSdk/Requests/Orders/AuthorizeOrderRequest.cs)</code>
+<code>[AuthorizeOrderRequest](src/PayPalServerSdk/Requests/Orders/AuthorizeOrderRequest.cs)</code>
 
 </dd>
 </dl>
@@ -62,9 +88,11 @@ catch (ApiException<AuthorizeOrderError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[OrderAuthorizeResponse](src/PaypalSdk/Models/OrderAuthorizeResponse.cs)</code>
+**OnSuccess**: <code>[OrderAuthorizeResponse](src/PayPalServerSdk/Models/OrderAuthorizeResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[AuthorizeOrderError](src/PaypalSdk/Errors/AuthorizeOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[AuthorizeOrderError](src/PayPalServerSdk/Errors/AuthorizeOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OrderAuthorizeResponse, AuthorizeOrderError&gt;&gt; AuthorizeOrderAsResult(AuthorizeOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -113,12 +141,36 @@ catch (ApiException<CaptureOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.CaptureOrderAsResult(new CaptureOrderRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Order
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CaptureOrderRequest](src/PaypalSdk/Requests/Orders/CaptureOrderRequest.cs)</code>
+<code>[CaptureOrderRequest](src/PayPalServerSdk/Requests/Orders/CaptureOrderRequest.cs)</code>
 
 </dd>
 </dl>
@@ -128,9 +180,11 @@ catch (ApiException<CaptureOrderError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Order](src/PaypalSdk/Models/Order.cs)</code>
+**OnSuccess**: <code>[Order](src/PayPalServerSdk/Models/Order.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureOrderError](src/PaypalSdk/Errors/CaptureOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureOrderError](src/PayPalServerSdk/Errors/CaptureOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Order, CaptureOrderError&gt;&gt; CaptureOrderAsResult(CaptureOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -179,12 +233,36 @@ catch (ApiException<ConfirmOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.ConfirmOrderAsResult(new ConfirmOrderOperationRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Order
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ConfirmOrderOperationRequest](src/PaypalSdk/Requests/Orders/ConfirmOrderOperationRequest.cs)</code>
+<code>[ConfirmOrderOperationRequest](src/PayPalServerSdk/Requests/Orders/ConfirmOrderOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -194,9 +272,11 @@ catch (ApiException<ConfirmOrderError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Order](src/PaypalSdk/Models/Order.cs)</code>
+**OnSuccess**: <code>[Order](src/PayPalServerSdk/Models/Order.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ConfirmOrderError](src/PaypalSdk/Errors/ConfirmOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ConfirmOrderError](src/PayPalServerSdk/Errors/ConfirmOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Order, ConfirmOrderError&gt;&gt; ConfirmOrderAsResult(ConfirmOrderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -261,12 +341,52 @@ catch (ApiException<CreateOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.CreateOrderAsResult(new CreateOrderRequest
+{
+    Body = new OrderRequest
+    {
+        Intent = CheckoutPaymentIntent.Capture,
+        PurchaseUnits = [
+            new PurchaseUnitRequest
+            {
+                Amount = new AmountWithBreakdown
+                {
+                    CurrencyCode = "some example string",
+                    Value = "some example string",
+                },
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Order
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreateOrderRequest](src/PaypalSdk/Requests/Orders/CreateOrderRequest.cs)</code>
+<code>[CreateOrderRequest](src/PayPalServerSdk/Requests/Orders/CreateOrderRequest.cs)</code>
 
 </dd>
 </dl>
@@ -276,9 +396,11 @@ catch (ApiException<CreateOrderError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Order](src/PaypalSdk/Models/Order.cs)</code>
+**OnSuccess**: <code>[Order](src/PayPalServerSdk/Models/Order.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreateOrderError](src/PaypalSdk/Errors/CreateOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreateOrderError](src/PayPalServerSdk/Errors/CreateOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Order, CreateOrderError&gt;&gt; CreateOrderAsResult(CreateOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -331,12 +453,40 @@ catch (ApiException<CreateOrderTrackingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.CreateOrderTrackingAsResult(new CreateOrderTrackingRequest
+{
+    Id = "some example string",
+    Body = new OrderTrackerRequest { CaptureId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Order
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreateOrderTrackingRequest](src/PaypalSdk/Requests/Orders/CreateOrderTrackingRequest.cs)</code>
+<code>[CreateOrderTrackingRequest](src/PayPalServerSdk/Requests/Orders/CreateOrderTrackingRequest.cs)</code>
 
 </dd>
 </dl>
@@ -346,9 +496,11 @@ catch (ApiException<CreateOrderTrackingError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Order](src/PaypalSdk/Models/Order.cs)</code>
+**OnSuccess**: <code>[Order](src/PayPalServerSdk/Models/Order.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreateOrderTrackingError](src/PaypalSdk/Errors/CreateOrderTrackingError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreateOrderTrackingError](src/PayPalServerSdk/Errors/CreateOrderTrackingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Order, CreateOrderTrackingError&gt;&gt; CreateOrderTrackingAsResult(CreateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -397,12 +549,36 @@ catch (ApiException<GetOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.GetOrderAsResult(new GetOrderRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Order
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetOrderRequest](src/PaypalSdk/Requests/Orders/GetOrderRequest.cs)</code>
+<code>[GetOrderRequest](src/PayPalServerSdk/Requests/Orders/GetOrderRequest.cs)</code>
 
 </dd>
 </dl>
@@ -412,9 +588,11 @@ catch (ApiException<GetOrderError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Order](src/PaypalSdk/Models/Order.cs)</code>
+**OnSuccess**: <code>[Order](src/PayPalServerSdk/Models/Order.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetOrderError](src/PaypalSdk/Errors/GetOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetOrderError](src/PayPalServerSdk/Errors/GetOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Order, GetOrderError&gt;&gt; GetOrderAsResult(GetOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -462,12 +640,32 @@ catch (ApiException<PatchOrderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.PatchOrderAsResult(new PatchOrderRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[PatchOrderRequest](src/PaypalSdk/Requests/Orders/PatchOrderRequest.cs)</code>
+<code>[PatchOrderRequest](src/PayPalServerSdk/Requests/Orders/PatchOrderRequest.cs)</code>
 
 </dd>
 </dl>
@@ -479,7 +677,9 @@ catch (ApiException<PatchOrderError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[PatchOrderError](src/PaypalSdk/Errors/PatchOrderError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[PatchOrderError](src/PayPalServerSdk/Errors/PatchOrderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PatchOrderError&gt;&gt; PatchOrderAsResult(PatchOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,12 +731,36 @@ catch (ApiException<UpdateOrderTrackingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Orders.UpdateOrderTrackingAsResult(new UpdateOrderTrackingRequest
+{
+    Id = "some example string",
+    TrackerId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[UpdateOrderTrackingRequest](src/PaypalSdk/Requests/Orders/UpdateOrderTrackingRequest.cs)</code>
+<code>[UpdateOrderTrackingRequest](src/PayPalServerSdk/Requests/Orders/UpdateOrderTrackingRequest.cs)</code>
 
 </dd>
 </dl>
@@ -548,7 +772,9 @@ catch (ApiException<UpdateOrderTrackingError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[UpdateOrderTrackingError](src/PaypalSdk/Errors/UpdateOrderTrackingError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[UpdateOrderTrackingError](src/PayPalServerSdk/Errors/UpdateOrderTrackingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateOrderTrackingError&gt;&gt; UpdateOrderTrackingAsResult(UpdateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -560,7 +786,7 @@ catch (ApiException<UpdateOrderTrackingError> ex)
 
 ## Payments
 
-> Source: [Payments](src/PaypalSdk/Api/Payments.cs)
+> Source: [Payments](src/PayPalServerSdk/Api/Payments.cs)
 
 <details>
 <summary><code>Task&lt;CapturedPayment&gt; CaptureAuthorizedPayment(CaptureAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -604,12 +830,39 @@ catch (ApiException<CaptureAuthorizedPaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.CaptureAuthorizedPaymentAsResult(new CaptureAuthorizedPaymentRequest
+{
+    AuthorizationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CapturedPayment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CaptureAuthorizedPaymentRequest](src/PaypalSdk/Requests/Payments/CaptureAuthorizedPaymentRequest.cs)</code>
+<code>[CaptureAuthorizedPaymentRequest](src/PayPalServerSdk/Requests/Payments/CaptureAuthorizedPaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -619,9 +872,11 @@ catch (ApiException<CaptureAuthorizedPaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CapturedPayment](src/PaypalSdk/Models/CapturedPayment.cs)</code>
+**OnSuccess**: <code>[CapturedPayment](src/PayPalServerSdk/Models/CapturedPayment.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureAuthorizedPaymentError](src/PaypalSdk/Errors/CaptureAuthorizedPaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureAuthorizedPaymentError](src/PayPalServerSdk/Errors/CaptureAuthorizedPaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CapturedPayment, CaptureAuthorizedPaymentError&gt;&gt; CaptureAuthorizedPaymentAsResult(CaptureAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -673,12 +928,39 @@ catch (ApiException<GetAuthorizedPaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.GetAuthorizedPaymentAsResult(new GetAuthorizedPaymentRequest
+{
+    AuthorizationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentAuthorization
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetAuthorizedPaymentRequest](src/PaypalSdk/Requests/Payments/GetAuthorizedPaymentRequest.cs)</code>
+<code>[GetAuthorizedPaymentRequest](src/PayPalServerSdk/Requests/Payments/GetAuthorizedPaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -688,9 +970,11 @@ catch (ApiException<GetAuthorizedPaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaymentAuthorization](src/PaypalSdk/Models/PaymentAuthorization.cs)</code>
+**OnSuccess**: <code>[PaymentAuthorization](src/PayPalServerSdk/Models/PaymentAuthorization.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetAuthorizedPaymentError](src/PaypalSdk/Errors/GetAuthorizedPaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetAuthorizedPaymentError](src/PayPalServerSdk/Errors/GetAuthorizedPaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentAuthorization, GetAuthorizedPaymentError&gt;&gt; GetAuthorizedPaymentAsResult(GetAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -742,12 +1026,39 @@ catch (ApiException<GetCapturedPaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.GetCapturedPaymentAsResult(new GetCapturedPaymentRequest
+{
+    CaptureId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CapturedPayment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetCapturedPaymentRequest](src/PaypalSdk/Requests/Payments/GetCapturedPaymentRequest.cs)</code>
+<code>[GetCapturedPaymentRequest](src/PayPalServerSdk/Requests/Payments/GetCapturedPaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -757,9 +1068,11 @@ catch (ApiException<GetCapturedPaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CapturedPayment](src/PaypalSdk/Models/CapturedPayment.cs)</code>
+**OnSuccess**: <code>[CapturedPayment](src/PayPalServerSdk/Models/CapturedPayment.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetCapturedPaymentError](src/PaypalSdk/Errors/GetCapturedPaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetCapturedPaymentError](src/PayPalServerSdk/Errors/GetCapturedPaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CapturedPayment, GetCapturedPaymentError&gt;&gt; GetCapturedPaymentAsResult(GetCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -808,12 +1121,36 @@ catch (ApiException<GetRefundError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.GetRefundAsResult(new GetRefundRequest { RefundId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Refund
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetRefundRequest](src/PaypalSdk/Requests/Payments/GetRefundRequest.cs)</code>
+<code>[GetRefundRequest](src/PayPalServerSdk/Requests/Payments/GetRefundRequest.cs)</code>
 
 </dd>
 </dl>
@@ -823,9 +1160,11 @@ catch (ApiException<GetRefundError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Refund](src/PaypalSdk/Models/Refund.cs)</code>
+**OnSuccess**: <code>[Refund](src/PayPalServerSdk/Models/Refund.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetRefundError](src/PaypalSdk/Errors/GetRefundError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetRefundError](src/PayPalServerSdk/Errors/GetRefundError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Refund, GetRefundError&gt;&gt; GetRefundAsResult(GetRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -877,12 +1216,39 @@ catch (ApiException<ReauthorizePaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.ReauthorizePaymentAsResult(new ReauthorizePaymentRequest
+{
+    AuthorizationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentAuthorization
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ReauthorizePaymentRequest](src/PaypalSdk/Requests/Payments/ReauthorizePaymentRequest.cs)</code>
+<code>[ReauthorizePaymentRequest](src/PayPalServerSdk/Requests/Payments/ReauthorizePaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -892,9 +1258,11 @@ catch (ApiException<ReauthorizePaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaymentAuthorization](src/PaypalSdk/Models/PaymentAuthorization.cs)</code>
+**OnSuccess**: <code>[PaymentAuthorization](src/PayPalServerSdk/Models/PaymentAuthorization.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ReauthorizePaymentError](src/PaypalSdk/Errors/ReauthorizePaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ReauthorizePaymentError](src/PayPalServerSdk/Errors/ReauthorizePaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentAuthorization, ReauthorizePaymentError&gt;&gt; ReauthorizePaymentAsResult(ReauthorizePaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -946,12 +1314,39 @@ catch (ApiException<RefundCapturedPaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.RefundCapturedPaymentAsResult(new RefundCapturedPaymentRequest
+{
+    CaptureId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Refund
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[RefundCapturedPaymentRequest](src/PaypalSdk/Requests/Payments/RefundCapturedPaymentRequest.cs)</code>
+<code>[RefundCapturedPaymentRequest](src/PayPalServerSdk/Requests/Payments/RefundCapturedPaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -961,9 +1356,11 @@ catch (ApiException<RefundCapturedPaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Refund](src/PaypalSdk/Models/Refund.cs)</code>
+**OnSuccess**: <code>[Refund](src/PayPalServerSdk/Models/Refund.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[RefundCapturedPaymentError](src/PaypalSdk/Errors/RefundCapturedPaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[RefundCapturedPaymentError](src/PayPalServerSdk/Errors/RefundCapturedPaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Refund, RefundCapturedPaymentError&gt;&gt; RefundCapturedPaymentAsResult(RefundCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,12 +1412,39 @@ catch (ApiException<VoidPaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payments.VoidPaymentAsResult(new VoidPaymentRequest
+{
+    AuthorizationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentAuthorization
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[VoidPaymentRequest](src/PaypalSdk/Requests/Payments/VoidPaymentRequest.cs)</code>
+<code>[VoidPaymentRequest](src/PayPalServerSdk/Requests/Payments/VoidPaymentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1030,9 +1454,11 @@ catch (ApiException<VoidPaymentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaymentAuthorization](src/PaypalSdk/Models/PaymentAuthorization.cs)</code>
+**OnSuccess**: <code>[PaymentAuthorization](src/PayPalServerSdk/Models/PaymentAuthorization.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[VoidPaymentError](src/PaypalSdk/Errors/VoidPaymentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[VoidPaymentError](src/PayPalServerSdk/Errors/VoidPaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentAuthorization, VoidPaymentError&gt;&gt; VoidPaymentAsResult(VoidPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1044,7 +1470,7 @@ catch (ApiException<VoidPaymentError> ex)
 
 ## Subscriptions
 
-> Source: [Subscriptions](src/PaypalSdk/Api/Subscriptions.cs)
+> Source: [Subscriptions](src/PayPalServerSdk/Api/Subscriptions.cs)
 
 <details>
 <summary><code>Task ActivateBillingPlan(ActivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -1084,12 +1510,35 @@ catch (ApiException<ActivateBillingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ActivateBillingPlanAsResult(new ActivateBillingPlanRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ActivateBillingPlanRequest](src/PaypalSdk/Requests/Subscriptions/ActivateBillingPlanRequest.cs)</code>
+<code>[ActivateBillingPlanRequest](src/PayPalServerSdk/Requests/Subscriptions/ActivateBillingPlanRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1101,7 +1550,9 @@ catch (ApiException<ActivateBillingPlanError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ActivateBillingPlanError](src/PaypalSdk/Errors/ActivateBillingPlanError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ActivateBillingPlanError](src/PayPalServerSdk/Errors/ActivateBillingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ActivateBillingPlanError&gt;&gt; ActivateBillingPlanAsResult(ActivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1152,12 +1603,35 @@ catch (ApiException<ActivateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ActivateSubscriptionAsResult(new ActivateSubscriptionOperationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ActivateSubscriptionOperationRequest](src/PaypalSdk/Requests/Subscriptions/ActivateSubscriptionOperationRequest.cs)</code>
+<code>[ActivateSubscriptionOperationRequest](src/PayPalServerSdk/Requests/Subscriptions/ActivateSubscriptionOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1169,7 +1643,9 @@ catch (ApiException<ActivateSubscriptionError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ActivateSubscriptionError](src/PaypalSdk/Errors/ActivateSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ActivateSubscriptionError](src/PayPalServerSdk/Errors/ActivateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ActivateSubscriptionError&gt;&gt; ActivateSubscriptionAsResult(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1220,12 +1696,35 @@ catch (ApiException<CancelSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.CancelSubscriptionAsResult(new CancelSubscriptionOperationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CancelSubscriptionOperationRequest](src/PaypalSdk/Requests/Subscriptions/CancelSubscriptionOperationRequest.cs)</code>
+<code>[CancelSubscriptionOperationRequest](src/PayPalServerSdk/Requests/Subscriptions/CancelSubscriptionOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1237,7 +1736,9 @@ catch (ApiException<CancelSubscriptionError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CancelSubscriptionError](src/PaypalSdk/Errors/CancelSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CancelSubscriptionError](src/PayPalServerSdk/Errors/CancelSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelSubscriptionError&gt;&gt; CancelSubscriptionAsResult(CancelSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1289,12 +1790,39 @@ catch (ApiException<CaptureSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.CaptureSubscriptionAsResult(new CaptureSubscriptionOperationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionTransactionDetails
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CaptureSubscriptionOperationRequest](src/PaypalSdk/Requests/Subscriptions/CaptureSubscriptionOperationRequest.cs)</code>
+<code>[CaptureSubscriptionOperationRequest](src/PayPalServerSdk/Requests/Subscriptions/CaptureSubscriptionOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1304,9 +1832,11 @@ catch (ApiException<CaptureSubscriptionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SubscriptionTransactionDetails](src/PaypalSdk/Models/SubscriptionTransactionDetails.cs)</code>
+**OnSuccess**: <code>[SubscriptionTransactionDetails](src/PayPalServerSdk/Models/SubscriptionTransactionDetails.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureSubscriptionError](src/PaypalSdk/Errors/CaptureSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CaptureSubscriptionError](src/PayPalServerSdk/Errors/CaptureSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionTransactionDetails, CaptureSubscriptionError&gt;&gt; CaptureSubscriptionAsResult(CaptureSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1355,12 +1885,36 @@ catch (ApiException<CreateBillingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.CreateBillingPlanAsResult(new CreateBillingPlanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BillingPlan
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreateBillingPlanRequest](src/PaypalSdk/Requests/Subscriptions/CreateBillingPlanRequest.cs)</code>
+<code>[CreateBillingPlanRequest](src/PayPalServerSdk/Requests/Subscriptions/CreateBillingPlanRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1370,9 +1924,11 @@ catch (ApiException<CreateBillingPlanError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BillingPlan](src/PaypalSdk/Models/BillingPlan.cs)</code>
+**OnSuccess**: <code>[BillingPlan](src/PayPalServerSdk/Models/BillingPlan.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreateBillingPlanError](src/PaypalSdk/Errors/CreateBillingPlanError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreateBillingPlanError](src/PayPalServerSdk/Errors/CreateBillingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BillingPlan, CreateBillingPlanError&gt;&gt; CreateBillingPlanAsResult(CreateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1421,12 +1977,36 @@ catch (ApiException<CreateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.CreateSubscriptionAsResult(new CreateSubscriptionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Subscription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreateSubscriptionOperationRequest](src/PaypalSdk/Requests/Subscriptions/CreateSubscriptionOperationRequest.cs)</code>
+<code>[CreateSubscriptionOperationRequest](src/PayPalServerSdk/Requests/Subscriptions/CreateSubscriptionOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1436,9 +2016,11 @@ catch (ApiException<CreateSubscriptionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Subscription](src/PaypalSdk/Models/Subscription.cs)</code>
+**OnSuccess**: <code>[Subscription](src/PayPalServerSdk/Models/Subscription.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionError](src/PaypalSdk/Errors/CreateSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionError](src/PayPalServerSdk/Errors/CreateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Subscription, CreateSubscriptionError&gt;&gt; CreateSubscriptionAsResult(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1486,12 +2068,35 @@ catch (ApiException<DeactivateBillingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.DeactivateBillingPlanAsResult(new DeactivateBillingPlanRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[DeactivateBillingPlanRequest](src/PaypalSdk/Requests/Subscriptions/DeactivateBillingPlanRequest.cs)</code>
+<code>[DeactivateBillingPlanRequest](src/PayPalServerSdk/Requests/Subscriptions/DeactivateBillingPlanRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1503,7 +2108,9 @@ catch (ApiException<DeactivateBillingPlanError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[DeactivateBillingPlanError](src/PaypalSdk/Errors/DeactivateBillingPlanError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[DeactivateBillingPlanError](src/PayPalServerSdk/Errors/DeactivateBillingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeactivateBillingPlanError&gt;&gt; DeactivateBillingPlanAsResult(DeactivateBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1552,12 +2159,39 @@ catch (ApiException<GetBillingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.GetBillingPlanAsResult(new GetBillingPlanRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BillingPlan
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetBillingPlanRequest](src/PaypalSdk/Requests/Subscriptions/GetBillingPlanRequest.cs)</code>
+<code>[GetBillingPlanRequest](src/PayPalServerSdk/Requests/Subscriptions/GetBillingPlanRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1567,9 +2201,11 @@ catch (ApiException<GetBillingPlanError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BillingPlan](src/PaypalSdk/Models/BillingPlan.cs)</code>
+**OnSuccess**: <code>[BillingPlan](src/PayPalServerSdk/Models/BillingPlan.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetBillingPlanError](src/PaypalSdk/Errors/GetBillingPlanError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetBillingPlanError](src/PayPalServerSdk/Errors/GetBillingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BillingPlan, GetBillingPlanError&gt;&gt; GetBillingPlanAsResult(GetBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1621,12 +2257,39 @@ catch (ApiException<GetSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.GetSubscriptionAsResult(new GetSubscriptionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Subscription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetSubscriptionRequest](src/PaypalSdk/Requests/Subscriptions/GetSubscriptionRequest.cs)</code>
+<code>[GetSubscriptionRequest](src/PayPalServerSdk/Requests/Subscriptions/GetSubscriptionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1636,9 +2299,11 @@ catch (ApiException<GetSubscriptionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Subscription](src/PaypalSdk/Models/Subscription.cs)</code>
+**OnSuccess**: <code>[Subscription](src/PayPalServerSdk/Models/Subscription.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetSubscriptionError](src/PaypalSdk/Errors/GetSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetSubscriptionError](src/PayPalServerSdk/Errors/GetSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Subscription, GetSubscriptionError&gt;&gt; GetSubscriptionAsResult(GetSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1687,12 +2352,36 @@ catch (ApiException<ListBillingPlansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ListBillingPlansAsResult(new ListBillingPlansRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PlanCollection
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ListBillingPlansRequest](src/PaypalSdk/Requests/Subscriptions/ListBillingPlansRequest.cs)</code>
+<code>[ListBillingPlansRequest](src/PayPalServerSdk/Requests/Subscriptions/ListBillingPlansRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1702,9 +2391,11 @@ catch (ApiException<ListBillingPlansError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PlanCollection](src/PaypalSdk/Models/PlanCollection.cs)</code>
+**OnSuccess**: <code>[PlanCollection](src/PayPalServerSdk/Models/PlanCollection.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ListBillingPlansError](src/PaypalSdk/Errors/ListBillingPlansError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ListBillingPlansError](src/PayPalServerSdk/Errors/ListBillingPlansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PlanCollection, ListBillingPlansError&gt;&gt; ListBillingPlansAsResult(ListBillingPlansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1758,12 +2449,41 @@ catch (ApiException<ListSubscriptionTransactionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ListSubscriptionTransactionsAsResult(new ListSubscriptionTransactionsRequest
+{
+    Id = "some example string",
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TransactionsList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ListSubscriptionTransactionsRequest](src/PaypalSdk/Requests/Subscriptions/ListSubscriptionTransactionsRequest.cs)</code>
+<code>[ListSubscriptionTransactionsRequest](src/PayPalServerSdk/Requests/Subscriptions/ListSubscriptionTransactionsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1773,9 +2493,11 @@ catch (ApiException<ListSubscriptionTransactionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TransactionsList](src/PaypalSdk/Models/TransactionsList.cs)</code>
+**OnSuccess**: <code>[TransactionsList](src/PayPalServerSdk/Models/TransactionsList.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionTransactionsError](src/PaypalSdk/Errors/ListSubscriptionTransactionsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionTransactionsError](src/PayPalServerSdk/Errors/ListSubscriptionTransactionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TransactionsList, ListSubscriptionTransactionsError&gt;&gt; ListSubscriptionTransactionsAsResult(ListSubscriptionTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1824,12 +2546,36 @@ catch (ApiException<ListSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ListSubscriptionsAsResult(new ListSubscriptionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionCollection
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ListSubscriptionsRequest](src/PaypalSdk/Requests/Subscriptions/ListSubscriptionsRequest.cs)</code>
+<code>[ListSubscriptionsRequest](src/PayPalServerSdk/Requests/Subscriptions/ListSubscriptionsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1839,9 +2585,11 @@ catch (ApiException<ListSubscriptionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SubscriptionCollection](src/PaypalSdk/Models/SubscriptionCollection.cs)</code>
+**OnSuccess**: <code>[SubscriptionCollection](src/PayPalServerSdk/Models/SubscriptionCollection.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionsError](src/PaypalSdk/Errors/ListSubscriptionsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionsError](src/PayPalServerSdk/Errors/ListSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionCollection, ListSubscriptionsError&gt;&gt; ListSubscriptionsAsResult(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1889,12 +2637,35 @@ catch (ApiException<PatchBillingPlanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.PatchBillingPlanAsResult(new PatchBillingPlanRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[PatchBillingPlanRequest](src/PaypalSdk/Requests/Subscriptions/PatchBillingPlanRequest.cs)</code>
+<code>[PatchBillingPlanRequest](src/PayPalServerSdk/Requests/Subscriptions/PatchBillingPlanRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1906,7 +2677,9 @@ catch (ApiException<PatchBillingPlanError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[PatchBillingPlanError](src/PaypalSdk/Errors/PatchBillingPlanError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[PatchBillingPlanError](src/PayPalServerSdk/Errors/PatchBillingPlanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PatchBillingPlanError&gt;&gt; PatchBillingPlanAsResult(PatchBillingPlanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1954,12 +2727,35 @@ catch (ApiException<PatchSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.PatchSubscriptionAsResult(new PatchSubscriptionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[PatchSubscriptionRequest](src/PaypalSdk/Requests/Subscriptions/PatchSubscriptionRequest.cs)</code>
+<code>[PatchSubscriptionRequest](src/PayPalServerSdk/Requests/Subscriptions/PatchSubscriptionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1971,7 +2767,9 @@ catch (ApiException<PatchSubscriptionError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[PatchSubscriptionError](src/PaypalSdk/Errors/PatchSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[PatchSubscriptionError](src/PayPalServerSdk/Errors/PatchSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PatchSubscriptionError&gt;&gt; PatchSubscriptionAsResult(PatchSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2023,12 +2821,39 @@ catch (ApiException<ReviseSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ReviseSubscriptionAsResult(new ReviseSubscriptionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ModifySubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ReviseSubscriptionRequest](src/PaypalSdk/Requests/Subscriptions/ReviseSubscriptionRequest.cs)</code>
+<code>[ReviseSubscriptionRequest](src/PayPalServerSdk/Requests/Subscriptions/ReviseSubscriptionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2038,9 +2863,11 @@ catch (ApiException<ReviseSubscriptionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ModifySubscriptionResponse](src/PaypalSdk/Models/ModifySubscriptionResponse.cs)</code>
+**OnSuccess**: <code>[ModifySubscriptionResponse](src/PayPalServerSdk/Models/ModifySubscriptionResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ReviseSubscriptionError](src/PaypalSdk/Errors/ReviseSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ReviseSubscriptionError](src/PayPalServerSdk/Errors/ReviseSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ModifySubscriptionResponse, ReviseSubscriptionError&gt;&gt; ReviseSubscriptionAsResult(ReviseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2088,12 +2915,35 @@ catch (ApiException<SuspendSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.SuspendSubscriptionAsResult(new SuspendSubscriptionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[SuspendSubscriptionRequest](src/PaypalSdk/Requests/Subscriptions/SuspendSubscriptionRequest.cs)</code>
+<code>[SuspendSubscriptionRequest](src/PayPalServerSdk/Requests/Subscriptions/SuspendSubscriptionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2105,7 +2955,9 @@ catch (ApiException<SuspendSubscriptionError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[SuspendSubscriptionError](src/PaypalSdk/Errors/SuspendSubscriptionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[SuspendSubscriptionError](src/PayPalServerSdk/Errors/SuspendSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SuspendSubscriptionError&gt;&gt; SuspendSubscriptionAsResult(SuspendSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2156,12 +3008,33 @@ catch (ApiException<UpdateBillingPlanPricingSchemesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.UpdateBillingPlanPricingSchemesAsResult(
+    new UpdateBillingPlanPricingSchemesRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionError(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[UpdateBillingPlanPricingSchemesRequest](src/PaypalSdk/Requests/Subscriptions/UpdateBillingPlanPricingSchemesRequest.cs)</code>
+<code>[UpdateBillingPlanPricingSchemesRequest](src/PayPalServerSdk/Requests/Subscriptions/UpdateBillingPlanPricingSchemesRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2173,7 +3046,9 @@ catch (ApiException<UpdateBillingPlanPricingSchemesError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[UpdateBillingPlanPricingSchemesError](src/PaypalSdk/Errors/UpdateBillingPlanPricingSchemesError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[UpdateBillingPlanPricingSchemesError](src/PayPalServerSdk/Errors/UpdateBillingPlanPricingSchemesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateBillingPlanPricingSchemesError&gt;&gt; UpdateBillingPlanPricingSchemesAsResult(UpdateBillingPlanPricingSchemesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2185,7 +3060,7 @@ catch (ApiException<UpdateBillingPlanPricingSchemesError> ex)
 
 ## TransactionSearch
 
-> Source: [TransactionSearch](src/PaypalSdk/Api/TransactionSearch.cs)
+> Source: [TransactionSearch](src/PayPalServerSdk/Api/TransactionSearch.cs)
 
 <details>
 <summary><code>Task&lt;BalancesResponse&gt; SearchBalances(SearchBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -2226,12 +3101,36 @@ catch (ApiException<SearchBalancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TransactionSearch.SearchBalancesAsResult(new SearchBalancesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BalancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDefaultError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DefaultError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[SearchBalancesRequest](src/PaypalSdk/Requests/TransactionSearch/SearchBalancesRequest.cs)</code>
+<code>[SearchBalancesRequest](src/PayPalServerSdk/Requests/TransactionSearch/SearchBalancesRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2241,9 +3140,11 @@ catch (ApiException<SearchBalancesError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BalancesResponse](src/PaypalSdk/Models/BalancesResponse.cs)</code>
+**OnSuccess**: <code>[BalancesResponse](src/PayPalServerSdk/Models/BalancesResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[SearchBalancesError](src/PaypalSdk/Errors/SearchBalancesError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[SearchBalancesError](src/PayPalServerSdk/Errors/SearchBalancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BalancesResponse, SearchBalancesError&gt;&gt; SearchBalancesAsResult(SearchBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2293,12 +3194,37 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TransactionSearch.SearchTransactionsAsResult(new SearchTransactionsRequest
+{
+    StartDate = "some example string",
+    EndDate = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[SearchTransactionsRequest](src/PaypalSdk/Requests/TransactionSearch/SearchTransactionsRequest.cs)</code>
+<code>[SearchTransactionsRequest](src/PayPalServerSdk/Requests/TransactionSearch/SearchTransactionsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2308,9 +3234,11 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SearchResponse](src/PaypalSdk/Models/SearchResponse.cs)</code>
+**OnSuccess**: <code>[SearchResponse](src/PayPalServerSdk/Models/SearchResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[RawError](src/PaypalSdk/Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[RawError](src/PayPalServerSdk/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchResponse, RawError&gt;&gt; SearchTransactionsAsResult(SearchTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2322,7 +3250,7 @@ catch (ApiException<RawError> ex)
 
 ## Vault
 
-> Source: [Vault](src/PaypalSdk/Api/Vault.cs)
+> Source: [Vault](src/PayPalServerSdk/Api/Vault.cs)
 
 <details>
 <summary><code>Task&lt;PaymentTokenResponse&gt; CreatePaymentToken(CreatePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
@@ -2366,12 +3294,39 @@ catch (ApiException<CreatePaymentTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.CreatePaymentTokenAsResult(new CreatePaymentTokenRequest
+{
+    Body = new PaymentTokenRequest { PaymentSource = new PaymentTokenRequestPaymentSource() },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreatePaymentTokenRequest](src/PaypalSdk/Requests/Vault/CreatePaymentTokenRequest.cs)</code>
+<code>[CreatePaymentTokenRequest](src/PayPalServerSdk/Requests/Vault/CreatePaymentTokenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2381,9 +3336,11 @@ catch (ApiException<CreatePaymentTokenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaymentTokenResponse](src/PaypalSdk/Models/PaymentTokenResponse.cs)</code>
+**OnSuccess**: <code>[PaymentTokenResponse](src/PayPalServerSdk/Models/PaymentTokenResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreatePaymentTokenError](src/PaypalSdk/Errors/CreatePaymentTokenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreatePaymentTokenError](src/PayPalServerSdk/Errors/CreatePaymentTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentTokenResponse, CreatePaymentTokenError&gt;&gt; CreatePaymentTokenAsResult(CreatePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2435,12 +3392,39 @@ catch (ApiException<CreateSetupTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.CreateSetupTokenAsResult(new CreateSetupTokenRequest
+{
+    Body = new SetupTokenRequest { PaymentSource = new SetupTokenRequestPaymentSource() },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SetupTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[CreateSetupTokenRequest](src/PaypalSdk/Requests/Vault/CreateSetupTokenRequest.cs)</code>
+<code>[CreateSetupTokenRequest](src/PayPalServerSdk/Requests/Vault/CreateSetupTokenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2450,9 +3434,11 @@ catch (ApiException<CreateSetupTokenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SetupTokenResponse](src/PaypalSdk/Models/SetupTokenResponse.cs)</code>
+**OnSuccess**: <code>[SetupTokenResponse](src/PayPalServerSdk/Models/SetupTokenResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[CreateSetupTokenError](src/PaypalSdk/Errors/CreateSetupTokenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[CreateSetupTokenError](src/PayPalServerSdk/Errors/CreateSetupTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SetupTokenResponse, CreateSetupTokenError&gt;&gt; CreateSetupTokenAsResult(CreateSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2500,12 +3486,35 @@ catch (ApiException<DeletePaymentTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.DeletePaymentTokenAsResult(new DeletePaymentTokenRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[DeletePaymentTokenRequest](src/PaypalSdk/Requests/Vault/DeletePaymentTokenRequest.cs)</code>
+<code>[DeletePaymentTokenRequest](src/PayPalServerSdk/Requests/Vault/DeletePaymentTokenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2517,7 +3526,9 @@ catch (ApiException<DeletePaymentTokenError> ex)
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[DeletePaymentTokenError](src/PaypalSdk/Errors/DeletePaymentTokenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[DeletePaymentTokenError](src/PayPalServerSdk/Errors/DeletePaymentTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePaymentTokenError&gt;&gt; DeletePaymentTokenAsResult(DeletePaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2566,12 +3577,36 @@ catch (ApiException<GetPaymentTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.GetPaymentTokenAsResult(new GetPaymentTokenRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetPaymentTokenRequest](src/PaypalSdk/Requests/Vault/GetPaymentTokenRequest.cs)</code>
+<code>[GetPaymentTokenRequest](src/PayPalServerSdk/Requests/Vault/GetPaymentTokenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2581,9 +3616,11 @@ catch (ApiException<GetPaymentTokenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaymentTokenResponse](src/PaypalSdk/Models/PaymentTokenResponse.cs)</code>
+**OnSuccess**: <code>[PaymentTokenResponse](src/PayPalServerSdk/Models/PaymentTokenResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetPaymentTokenError](src/PaypalSdk/Errors/GetPaymentTokenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetPaymentTokenError](src/PayPalServerSdk/Errors/GetPaymentTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentTokenResponse, GetPaymentTokenError&gt;&gt; GetPaymentTokenAsResult(GetPaymentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2632,12 +3669,36 @@ catch (ApiException<GetSetupTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.GetSetupTokenAsResult(new GetSetupTokenRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SetupTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[GetSetupTokenRequest](src/PaypalSdk/Requests/Vault/GetSetupTokenRequest.cs)</code>
+<code>[GetSetupTokenRequest](src/PayPalServerSdk/Requests/Vault/GetSetupTokenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2647,9 +3708,11 @@ catch (ApiException<GetSetupTokenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SetupTokenResponse](src/PaypalSdk/Models/SetupTokenResponse.cs)</code>
+**OnSuccess**: <code>[SetupTokenResponse](src/PayPalServerSdk/Models/SetupTokenResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[GetSetupTokenError](src/PaypalSdk/Errors/GetSetupTokenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[GetSetupTokenError](src/PayPalServerSdk/Errors/GetSetupTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SetupTokenResponse, GetSetupTokenError&gt;&gt; GetSetupTokenAsResult(GetSetupTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2701,12 +3764,39 @@ catch (ApiException<ListCustomerPaymentTokensError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vault.ListCustomerPaymentTokensAsResult(new ListCustomerPaymentTokensRequest
+{
+    CustomerId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerVaultPaymentTokensResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
 <dd>
 
-<code>[ListCustomerPaymentTokensRequest](src/PaypalSdk/Requests/Vault/ListCustomerPaymentTokensRequest.cs)</code>
+<code>[ListCustomerPaymentTokensRequest](src/PayPalServerSdk/Requests/Vault/ListCustomerPaymentTokensRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2716,9 +3806,11 @@ catch (ApiException<ListCustomerPaymentTokensError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CustomerVaultPaymentTokensResponse](src/PaypalSdk/Models/CustomerVaultPaymentTokensResponse.cs)</code>
+**OnSuccess**: <code>[CustomerVaultPaymentTokensResponse](src/PayPalServerSdk/Models/CustomerVaultPaymentTokensResponse.cs)</code>
 
-**OnError**: <code>[ApiException](src/PaypalSdk/Core/Exceptions/ApiException.cs)&lt;[ListCustomerPaymentTokensError](src/PaypalSdk/Errors/ListCustomerPaymentTokensError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/PayPalServerSdk/Core/Exceptions/ApiException.cs)&lt;[ListCustomerPaymentTokensError](src/PayPalServerSdk/Errors/ListCustomerPaymentTokensError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerVaultPaymentTokensResponse, ListCustomerPaymentTokensError&gt;&gt; ListCustomerPaymentTokensAsResult(ListCustomerPaymentTokensRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

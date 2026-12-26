@@ -2,7 +2,7 @@
 
 # Payments — operations
 
-Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 operations
+Accessor: `client.Payments` · Source: `src/PayPalServerSdk/Api/Payments.cs` · 7 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -12,16 +12,17 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `CaptureAuthorizedPayment(CaptureAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthorizationId`
 - **Returns**: `CapturedPayment`
+- **Result**: `Task<ApiResult<CapturedPayment, CaptureAuthorizedPaymentError>> CaptureAuthorizedPaymentAsResult(CaptureAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CaptureAuthorizedPaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 403, 404, 409, 422] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 409, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CaptureAuthorizedPaymentRequest` | `src/PaypalSdk/Requests/Payments/CaptureAuthorizedPaymentRequest.cs` |
-| `CaptureRequest` | `src/PaypalSdk/Models/CaptureRequest.cs` |
-| `CapturedPayment` | `src/PaypalSdk/Models/CapturedPayment.cs` |
-| `CaptureAuthorizedPaymentError` | `src/PaypalSdk/Errors/CaptureAuthorizedPaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `CaptureAuthorizedPaymentRequest` | `src/PayPalServerSdk/Requests/Payments/CaptureAuthorizedPaymentRequest.cs` |
+| `CaptureRequest` | `src/PayPalServerSdk/Models/CaptureRequest.cs` |
+| `CapturedPayment` | `src/PayPalServerSdk/Models/CapturedPayment.cs` |
+| `CaptureAuthorizedPaymentError` | `src/PayPalServerSdk/Errors/CaptureAuthorizedPaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetAuthorizedPayment
 
@@ -29,15 +30,16 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `GetAuthorizedPayment(GetAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthorizationId`
 - **Returns**: `PaymentAuthorization`
+- **Result**: `Task<ApiResult<PaymentAuthorization, GetAuthorizedPaymentError>> GetAuthorizedPaymentAsResult(GetAuthorizedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAuthorizedPaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 403, 404] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetAuthorizedPaymentRequest` | `src/PaypalSdk/Requests/Payments/GetAuthorizedPaymentRequest.cs` |
-| `PaymentAuthorization` | `src/PaypalSdk/Models/PaymentAuthorization.cs` |
-| `GetAuthorizedPaymentError` | `src/PaypalSdk/Errors/GetAuthorizedPaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `GetAuthorizedPaymentRequest` | `src/PayPalServerSdk/Requests/Payments/GetAuthorizedPaymentRequest.cs` |
+| `PaymentAuthorization` | `src/PayPalServerSdk/Models/PaymentAuthorization.cs` |
+| `GetAuthorizedPaymentError` | `src/PayPalServerSdk/Errors/GetAuthorizedPaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetCapturedPayment
 
@@ -45,15 +47,16 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `GetCapturedPayment(GetCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CaptureId`
 - **Returns**: `CapturedPayment`
+- **Result**: `Task<ApiResult<CapturedPayment, GetCapturedPaymentError>> GetCapturedPaymentAsResult(GetCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCapturedPaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 403, 404] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetCapturedPaymentRequest` | `src/PaypalSdk/Requests/Payments/GetCapturedPaymentRequest.cs` |
-| `CapturedPayment` | `src/PaypalSdk/Models/CapturedPayment.cs` |
-| `GetCapturedPaymentError` | `src/PaypalSdk/Errors/GetCapturedPaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `GetCapturedPaymentRequest` | `src/PayPalServerSdk/Requests/Payments/GetCapturedPaymentRequest.cs` |
+| `CapturedPayment` | `src/PayPalServerSdk/Models/CapturedPayment.cs` |
+| `GetCapturedPaymentError` | `src/PayPalServerSdk/Errors/GetCapturedPaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetRefund
 
@@ -61,15 +64,16 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `GetRefund(GetRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RefundId`
 - **Returns**: `Refund`
+- **Result**: `Task<ApiResult<Refund, GetRefundError>> GetRefundAsResult(GetRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRefundError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 403, 404] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetRefundRequest` | `src/PaypalSdk/Requests/Payments/GetRefundRequest.cs` |
-| `Refund` | `src/PaypalSdk/Models/Refund.cs` |
-| `GetRefundError` | `src/PaypalSdk/Errors/GetRefundError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `GetRefundRequest` | `src/PayPalServerSdk/Requests/Payments/GetRefundRequest.cs` |
+| `Refund` | `src/PayPalServerSdk/Models/Refund.cs` |
+| `GetRefundError` | `src/PayPalServerSdk/Errors/GetRefundError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### ReauthorizePayment
 
@@ -77,16 +81,17 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `ReauthorizePayment(ReauthorizePaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthorizationId`
 - **Returns**: `PaymentAuthorization`
+- **Result**: `Task<ApiResult<PaymentAuthorization, ReauthorizePaymentError>> ReauthorizePaymentAsResult(ReauthorizePaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReauthorizePaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 403, 404, 422] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `ReauthorizePaymentRequest` | `src/PaypalSdk/Requests/Payments/ReauthorizePaymentRequest.cs` |
-| `ReauthorizeRequest` | `src/PaypalSdk/Models/ReauthorizeRequest.cs` |
-| `PaymentAuthorization` | `src/PaypalSdk/Models/PaymentAuthorization.cs` |
-| `ReauthorizePaymentError` | `src/PaypalSdk/Errors/ReauthorizePaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `ReauthorizePaymentRequest` | `src/PayPalServerSdk/Requests/Payments/ReauthorizePaymentRequest.cs` |
+| `ReauthorizeRequest` | `src/PayPalServerSdk/Models/ReauthorizeRequest.cs` |
+| `PaymentAuthorization` | `src/PayPalServerSdk/Models/PaymentAuthorization.cs` |
+| `ReauthorizePaymentError` | `src/PayPalServerSdk/Errors/ReauthorizePaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### RefundCapturedPayment
 
@@ -94,16 +99,17 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `RefundCapturedPayment(RefundCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CaptureId`
 - **Returns**: `Refund`
+- **Result**: `Task<ApiResult<Refund, RefundCapturedPaymentError>> RefundCapturedPaymentAsResult(RefundCapturedPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefundCapturedPaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 403, 404, 409, 422] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 409, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `RefundCapturedPaymentRequest` | `src/PaypalSdk/Requests/Payments/RefundCapturedPaymentRequest.cs` |
-| `RefundRequest` | `src/PaypalSdk/Models/RefundRequest.cs` |
-| `Refund` | `src/PaypalSdk/Models/Refund.cs` |
-| `RefundCapturedPaymentError` | `src/PaypalSdk/Errors/RefundCapturedPaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `RefundCapturedPaymentRequest` | `src/PayPalServerSdk/Requests/Payments/RefundCapturedPaymentRequest.cs` |
+| `RefundRequest` | `src/PayPalServerSdk/Models/RefundRequest.cs` |
+| `Refund` | `src/PayPalServerSdk/Models/Refund.cs` |
+| `RefundCapturedPaymentError` | `src/PayPalServerSdk/Errors/RefundCapturedPaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### VoidPayment
 
@@ -111,13 +117,14 @@ Accessor: `client.Payments` · Source: `src/PaypalSdk/Api/Payments.cs` · 7 oper
 - **Signature**: `VoidPayment(VoidPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthorizationId`
 - **Returns**: `PaymentAuthorization`
+- **Result**: `Task<ApiResult<PaymentAuthorization, VoidPaymentError>> VoidPaymentAsResult(VoidPaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<VoidPaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 403, 404, 409, 422] · `TryGetNoContent(out RawError)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 403, 404, 409, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `VoidPaymentRequest` | `src/PaypalSdk/Requests/Payments/VoidPaymentRequest.cs` |
-| `PaymentAuthorization` | `src/PaypalSdk/Models/PaymentAuthorization.cs` |
-| `VoidPaymentError` | `src/PaypalSdk/Errors/VoidPaymentError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `VoidPaymentRequest` | `src/PayPalServerSdk/Requests/Payments/VoidPaymentRequest.cs` |
+| `PaymentAuthorization` | `src/PayPalServerSdk/Models/PaymentAuthorization.cs` |
+| `VoidPaymentError` | `src/PayPalServerSdk/Errors/VoidPaymentError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 

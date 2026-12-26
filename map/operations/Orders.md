@@ -2,7 +2,7 @@
 
 # Orders — operations
 
-Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operations
+Accessor: `client.Orders` · Source: `src/PayPalServerSdk/Api/Orders.cs` · 8 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -12,16 +12,17 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `AuthorizeOrder(AuthorizeOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `OrderAuthorizeResponse`
+- **Result**: `Task<ApiResult<OrderAuthorizeResponse, AuthorizeOrderError>> AuthorizeOrderAsResult(AuthorizeOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AuthorizeOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `AuthorizeOrderRequest` | `src/PaypalSdk/Requests/Orders/AuthorizeOrderRequest.cs` |
-| `OrderAuthorizeRequest` | `src/PaypalSdk/Models/OrderAuthorizeRequest.cs` |
-| `OrderAuthorizeResponse` | `src/PaypalSdk/Models/OrderAuthorizeResponse.cs` |
-| `AuthorizeOrderError` | `src/PaypalSdk/Errors/AuthorizeOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `AuthorizeOrderRequest` | `src/PayPalServerSdk/Requests/Orders/AuthorizeOrderRequest.cs` |
+| `OrderAuthorizeRequest` | `src/PayPalServerSdk/Models/OrderAuthorizeRequest.cs` |
+| `OrderAuthorizeResponse` | `src/PayPalServerSdk/Models/OrderAuthorizeResponse.cs` |
+| `AuthorizeOrderError` | `src/PayPalServerSdk/Errors/AuthorizeOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### CaptureOrder
 
@@ -29,16 +30,17 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `CaptureOrder(CaptureOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Order`
+- **Result**: `Task<ApiResult<Order, CaptureOrderError>> CaptureOrderAsResult(CaptureOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CaptureOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CaptureOrderRequest` | `src/PaypalSdk/Requests/Orders/CaptureOrderRequest.cs` |
-| `OrderCaptureRequest` | `src/PaypalSdk/Models/OrderCaptureRequest.cs` |
-| `Order` | `src/PaypalSdk/Models/Order.cs` |
-| `CaptureOrderError` | `src/PaypalSdk/Errors/CaptureOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `CaptureOrderRequest` | `src/PayPalServerSdk/Requests/Orders/CaptureOrderRequest.cs` |
+| `OrderCaptureRequest` | `src/PayPalServerSdk/Models/OrderCaptureRequest.cs` |
+| `Order` | `src/PayPalServerSdk/Models/Order.cs` |
+| `CaptureOrderError` | `src/PayPalServerSdk/Errors/CaptureOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### ConfirmOrder
 
@@ -46,16 +48,17 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `ConfirmOrder(ConfirmOrderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Order`
+- **Result**: `Task<ApiResult<Order, ConfirmOrderError>> ConfirmOrderAsResult(ConfirmOrderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ConfirmOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `ConfirmOrderOperationRequest` | `src/PaypalSdk/Requests/Orders/ConfirmOrderOperationRequest.cs` |
-| `ConfirmOrderRequest` | `src/PaypalSdk/Models/ConfirmOrderRequest.cs` |
-| `Order` | `src/PaypalSdk/Models/Order.cs` |
-| `ConfirmOrderError` | `src/PaypalSdk/Errors/ConfirmOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `ConfirmOrderOperationRequest` | `src/PayPalServerSdk/Requests/Orders/ConfirmOrderOperationRequest.cs` |
+| `ConfirmOrderRequest` | `src/PayPalServerSdk/Models/ConfirmOrderRequest.cs` |
+| `Order` | `src/PayPalServerSdk/Models/Order.cs` |
+| `ConfirmOrderError` | `src/PayPalServerSdk/Errors/ConfirmOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### CreateOrder
 
@@ -63,16 +66,17 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `CreateOrder(CreateOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Order`
+- **Result**: `Task<ApiResult<Order, CreateOrderError>> CreateOrderAsResult(CreateOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 422] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CreateOrderRequest` | `src/PaypalSdk/Requests/Orders/CreateOrderRequest.cs` |
-| `OrderRequest` | `src/PaypalSdk/Models/OrderRequest.cs` |
-| `Order` | `src/PaypalSdk/Models/Order.cs` |
-| `CreateOrderError` | `src/PaypalSdk/Errors/CreateOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `CreateOrderRequest` | `src/PayPalServerSdk/Requests/Orders/CreateOrderRequest.cs` |
+| `OrderRequest` | `src/PayPalServerSdk/Models/OrderRequest.cs` |
+| `Order` | `src/PayPalServerSdk/Models/Order.cs` |
+| `CreateOrderError` | `src/PayPalServerSdk/Errors/CreateOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### CreateOrderTracking
 
@@ -80,16 +84,17 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `CreateOrderTracking(CreateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Order`
+- **Result**: `Task<ApiResult<Order, CreateOrderTrackingError>> CreateOrderTrackingAsResult(CreateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOrderTrackingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `CreateOrderTrackingRequest` | `src/PaypalSdk/Requests/Orders/CreateOrderTrackingRequest.cs` |
-| `OrderTrackerRequest` | `src/PaypalSdk/Models/OrderTrackerRequest.cs` |
-| `Order` | `src/PaypalSdk/Models/Order.cs` |
-| `CreateOrderTrackingError` | `src/PaypalSdk/Errors/CreateOrderTrackingError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `CreateOrderTrackingRequest` | `src/PayPalServerSdk/Requests/Orders/CreateOrderTrackingRequest.cs` |
+| `OrderTrackerRequest` | `src/PayPalServerSdk/Models/OrderTrackerRequest.cs` |
+| `Order` | `src/PayPalServerSdk/Models/Order.cs` |
+| `CreateOrderTrackingError` | `src/PayPalServerSdk/Errors/CreateOrderTrackingError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### GetOrder
 
@@ -98,15 +103,16 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
   - required: `Id`
 - **Query params (wire ← C#)**: `fields` ← `Fields`
 - **Returns**: `Order`
+- **Result**: `Task<ApiResult<Order, GetOrderError>> GetOrderAsResult(GetOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `GetOrderRequest` | `src/PaypalSdk/Requests/Orders/GetOrderRequest.cs` |
-| `Order` | `src/PaypalSdk/Models/Order.cs` |
-| `GetOrderError` | `src/PaypalSdk/Errors/GetOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `GetOrderRequest` | `src/PayPalServerSdk/Requests/Orders/GetOrderRequest.cs` |
+| `Order` | `src/PayPalServerSdk/Models/Order.cs` |
+| `GetOrderError` | `src/PayPalServerSdk/Errors/GetOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### PatchOrder
 
@@ -114,15 +120,16 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `PatchOrder(PatchOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PatchOrderError>> PatchOrderAsResult(PatchOrderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchOrderError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 404, 422] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `PatchOrderRequest` | `src/PaypalSdk/Requests/Orders/PatchOrderRequest.cs` |
-| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
-| `PatchOrderError` | `src/PaypalSdk/Errors/PatchOrderError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `PatchOrderRequest` | `src/PayPalServerSdk/Requests/Orders/PatchOrderRequest.cs` |
+| `Patch` | `src/PayPalServerSdk/Models/Patch.cs` |
+| `PatchOrderError` | `src/PayPalServerSdk/Errors/PatchOrderError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
 ### UpdateOrderTracking
 
@@ -130,13 +137,14 @@ Accessor: `client.Orders` · Source: `src/PaypalSdk/Api/Orders.cs` · 8 operatio
 - **Signature**: `UpdateOrderTracking(UpdateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `TrackerId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateOrderTrackingError>> UpdateOrderTrackingAsResult(UpdateOrderTrackingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOrderTrackingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 403, 404, 422, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `UpdateOrderTrackingRequest` | `src/PaypalSdk/Requests/Orders/UpdateOrderTrackingRequest.cs` |
-| `Patch` | `src/PaypalSdk/Models/Patch.cs` |
-| `UpdateOrderTrackingError` | `src/PaypalSdk/Errors/UpdateOrderTrackingError.cs` |
-| `Error` | `src/PaypalSdk/Models/Error.cs` |
+| `UpdateOrderTrackingRequest` | `src/PayPalServerSdk/Requests/Orders/UpdateOrderTrackingRequest.cs` |
+| `Patch` | `src/PayPalServerSdk/Models/Patch.cs` |
+| `UpdateOrderTrackingError` | `src/PayPalServerSdk/Errors/UpdateOrderTrackingError.cs` |
+| `Error` | `src/PayPalServerSdk/Models/Error.cs` |
 
